@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sarthak — Cloud & Network Infrastructure Developer. Terminal-themed portfolio showcasing projects, certifications, and cloud architecture.">
+  <title>sarthak@ubuntu-server:~/portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+<body>
+
+  <!-- Boot Overlay -->
+  <div id="boot-overlay" style="
+    position: fixed; inset: 0; z-index: 10000;
+    background: #0A0A0A; display: flex;
+    align-items: center; justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+  ">
+    <div class="boot-log" style="
+      color: #888; font-size: 0.75rem;
+      line-height: 2; max-width: 600px; padding: 20px;
+    "></div>
+  </div>
+
+  <!-- CRT Scanlines -->
+  <div class="scanlines"></div>
+
+  <!-- App Container -->
+  <div class="app-container">
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+      <div class="window-controls">
+        <span class="window-dot dot-close"></span>
+        <span class="window-dot dot-minimize"></span>
+        <span class="window-dot dot-maximize"></span>
+      </div>
+
+      <button class="mobile-menu-toggle" aria-label="Toggle navigation">☰ tree</button>
+
+      <div class="top-bar-tabs">
+        <button class="tab active" data-section="about">
+          <span class="tab-icon">📄</span> about
+        </button>
+        <button class="tab" data-section="weekly">
+          <span class="tab-icon">📋</span> logs
+        </button>
+        <button class="tab" data-section="projects">
+          <span class="tab-icon">🚀</span> projects
+        </button>
+        <button class="tab" data-section="infrastructure">
+          <span class="tab-icon">🏗️</span> infra
+        </button>
+        <button class="tab" data-section="certs">
+          <span class="tab-icon">🏅</span> certs
+        </button>
+        <button class="tab" data-section="study">
+          <span class="tab-icon">📚</span> study
+        </button>
+      </div>
+
+      <span class="top-bar-title">sarthak@ubuntu-server — bash</span>
+    </div>
+
+    <!-- Main Body -->
+    <div class="main-body">
+
+      <!-- Sidebar / File Tree -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span>Explorer</span>
+          <button class="sidebar-toggle" title="Collapse sidebar">◀</button>
+        </div>
+        <nav class="file-tree">
+          <div class="tree-section-label">Portfolio</div>
+
+          <button class="tree-item directory active" data-section="about">
+            <i class="icon">📁</i> ~/about
+          </button>
+
+          <button class="tree-item directory" data-section="weekly">
+            <i class="icon">📁</i> ~/logs
+          </button>
+          <button class="tree-item file" data-section="weekly" style="padding-left:32px">
+            <span class="tree-indent"></span><i class="icon">📄</i> weekly_updates.log
+          </button>
+
+          <button class="tree-item directory" data-section="projects">
+            <i class="icon">📁</i> ~/projects
+          </button>
+          <button class="tree-item file" data-section="projects" style="padding-left:32px">
+            <span class="tree-indent"></span><i class="icon">🐳</i> docker-compose.yml
+          </button>
+
+          <button class="tree-item directory" data-section="infrastructure">
+            <i class="icon">📁</i> ~/infrastructure
+          </button>
+          <button class="tree-item file" data-section="infrastructure" style="padding-left:32px">
+            <span class="tree-indent"></span><i class="icon">☁️</i> architecture.tf
+          </button>
+          <button class="tree-item file" data-section="infrastructure" style="padding-left:32px">
+            <span class="tree-indent"></span><i class="icon">🖥️</i> homelab.conf
+          </button>
+
+          <button class="tree-item directory" data-section="certs">
+            <i class="icon">📁</i> ~/certs
+          </button>
+          <button class="tree-item file" data-section="certs" style="padding-left:32px">
+            <span class="tree-indent"></span><i class="icon">📜</i> certifications.json
+          </button>
+
+          <button class="tree-item directory" data-section="study">
+            <i class="icon">📁</i> ~/usr/share/study
+          </button>
+          <button class="tree-item file" data-section="study" style="padding-left:32px">
+            <span class="tree-indent"></span><i class="icon">📂</i> resources/
+          </button>
+
+          <hr class="separator" style="margin: 12px 14px;">
+
+          <div class="tree-section-label">System</div>
+          <button class="tree-item file" onclick="document.querySelector('.command-input')?.focus()">
+            <i class="icon" style="color: var(--green-primary)">❯</i> terminal
+          </button>
+        </nav>
+      </aside>
+
+      <!-- Content Area -->
+      <main class="content-area">
+        <div class="content-path-bar">
+          <span class="text-gray">❯</span>
+          <span class="path-segment">~</span><span class="path-separator">/</span><span class="path-segment">about</span>
+        </div>
+
+        <div class="content-scroll">
+
+          <!-- ==================== ~/about ==================== -->
+          <section class="terminal-section" id="about">
+            <div class="prompt-line">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="command"> <span class="cmd-name">whoami</span> <span class="flag">--verbose</span></span>
+            </div>
+
+            <div class="output-block" style="margin-top:12px">
+              <div class="typewriter-multiline">
+                <span class="line"><span class="key">Name:</span>        <span class="string">Sarthak</span></span>
+                <span class="line"><span class="key">Role:</span>        <span class="string">Cloud & Network Infrastructure Developer</span></span>
+                <span class="line"><span class="key">Education:</span>   <span class="string">IT Undergraduate</span></span>
+                <span class="line"><span class="key">Focus:</span>       <span class="string">Python Backend · Linux SysAdmin · Cloud Architecture</span></span>
+                <span class="line"><span class="key">Location:</span>    <span class="string">India</span></span>
+                <span class="line"><span class="key">Shell:</span>       <span class="string">bash 5.2.21</span></span>
+                <span class="line"><span class="key">Editor:</span>      <span class="string">vim / vscode</span></span>
+              </div>
+            </div>
+
+            <div class="prompt-line mt-2">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="command"> <span class="cmd-name">cat</span> <span class="arg">summary.txt</span></span>
+            </div>
+
+            <div class="output-block amber-border" style="margin-top:12px">
+              <div class="output-text">
+                I'm an IT undergrad passionate about building resilient cloud infrastructure and backend systems.
+                My toolbox includes <span class="string">Python</span>, <span class="string">AWS</span>, <span class="string">Docker</span>, and <span class="string">Linux</span>.
+                I believe in automation, Infrastructure-as-Code, and the power of open-source.
+                <br><br>
+                Currently diving deep into <span class="text-amber">cloud-native architectures</span>,
+                <span class="text-amber">networking protocols</span>, and <span class="text-amber">container orchestration</span>.
+                I document my learning through weekly logs and share free study materials with the community.
+              </div>
+            </div>
+
+            <div class="prompt-line mt-2">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="command"> <span class="cmd-name">cat</span> <span class="arg">/proc/skills</span></span>
+            </div>
+
+            <div class="output-block cyan-border" style="margin-top:12px">
+              <div class="output-text">
+                <span class="key">Languages:</span>    <span class="string">Python</span> · <span class="string">Bash</span> · <span class="string">JavaScript</span> · <span class="string">SQL</span><br>
+                <span class="key">Cloud:</span>        <span class="string">AWS (EC2, S3, Lambda, VPC, IAM)</span> · <span class="string">GCP</span><br>
+                <span class="key">DevOps:</span>       <span class="string">Docker</span> · <span class="string">Terraform</span> · <span class="string">CI/CD</span> · <span class="string">Ansible</span><br>
+                <span class="key">Networking:</span>   <span class="string">TCP/IP</span> · <span class="string">DNS</span> · <span class="string">VPN</span> · <span class="string">Firewall Config</span> · <span class="string">Tailscale</span><br>
+                <span class="key">Systems:</span>      <span class="string">Linux Admin</span> · <span class="string">Samba</span> · <span class="string">NFS</span> · <span class="string">Systemd</span> · <span class="string">Nginx</span><br>
+                <span class="key">Databases:</span>    <span class="string">PostgreSQL</span> · <span class="string">MongoDB</span> · <span class="string">Redis</span>
+              </div>
+            </div>
+
+            <div class="prompt-line mt-2">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="cursor-blink"></span>
+            </div>
+          </section>
+
+          <!-- ==================== ~/logs/weekly ==================== -->
+          <section class="terminal-section section-hidden" id="weekly" style="display:none">
+            <div class="prompt-line">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="command"> <span class="cmd-name">tail</span> <span class="flag">-f</span> <span class="arg">~/logs/weekly_updates.log</span></span>
+            </div>
+
+            <div class="output-block" style="margin-top:12px">
+              <div class="output-header">╔══ WEEKLY UPDATE LOG ══╗</div>
+              <div class="output-text text-dim">Streaming live updates... (latest first)</div>
+            </div>
+
+            <div class="log-stream">
+
+              <div class="log-entry">
+                <span class="log-timestamp">[2025-07-07 09:15:32]</span>
+                <span class="log-level success">[SUCCESS]</span>
+                <div class="log-message">
+                  Deployed containerized microservices architecture on AWS ECS with auto-scaling policies.
+                  Integrated CloudWatch for monitoring and alerting.
+                </div>
+                <div class="log-meta">
+                  <span class="log-meta-item"><span class="label">Task: </span><span class="value">Cloud Deployment Pipeline</span></span>
+                  <span class="log-meta-item"><span class="label">Objective: </span><span class="value">Production-ready container orchestration</span></span>
+                </div>
+              </div>
+
+              <div class="log-entry">
+                <span class="log-timestamp">[2025-06-30 14:22:10]</span>
+                <span class="log-level success">[SUCCESS]</span>
+                <div class="log-message">
+                  Set up WireGuard VPN tunnel between home network and cloud VPC.
+                  Configured split-tunnel routing for optimal bandwidth.
+                </div>
+                <div class="log-meta">
+                  <span class="log-meta-item"><span class="label">Task: </span><span class="value">VPN Infrastructure</span></span>
+                  <span class="log-meta-item"><span class="label">Objective: </span><span class="value">Secure hybrid network connectivity</span></span>
+                </div>
+              </div>
+
+              <div class="log-entry warn">
+                <span class="log-timestamp">[2025-06-23 11:05:44]</span>
+                <span class="log-level warn">[IN-PROGRESS]</span>
+                <div class="log-message">
+                  Building custom Ansible playbooks for automated server provisioning.
+                  Currently testing idempotency across different Ubuntu versions.
+                </div>
+                <div class="log-meta">
+                  <span class="log-meta-item"><span class="label">Task: </span><span class="value">Infrastructure Automation</span></span>
+                  <span class="log-meta-item"><span class="label">Objective: </span><span class="value">Zero-touch server deployment</span></span>
+                </div>
+              </div>
+
+              <div class="log-entry">
+                <span class="log-timestamp">[2025-06-16 16:38:00]</span>
+                <span class="log-level success">[SUCCESS]</span>
+                <div class="log-message">
+                  Completed Python-based REST API with JWT auth, rate limiting, and PostgreSQL integration.
+                  Deployed on AWS Lambda with API Gateway.
+                </div>
+                <div class="log-meta">
+                  <span class="log-meta-item"><span class="label">Task: </span><span class="value">Backend API Development</span></span>
+                  <span class="log-meta-item"><span class="label">Objective: </span><span class="value">Serverless API architecture</span></span>
+                </div>
+              </div>
+
+              <div class="log-entry error">
+                <span class="log-timestamp">[2025-06-09 08:12:55]</span>
+                <span class="log-level error">[FAILED_WITH_REASON]</span>
+                <div class="log-message">
+                  Attempted Kubernetes cluster setup on local hardware — insufficient RAM on Raspberry Pi nodes.
+                  <span class="text-red">Cause: K3s agent OOMKilled at 1.2GB threshold. Planning upgrade to 8GB Pi 5 units.</span>
+                </div>
+                <div class="log-meta">
+                  <span class="log-meta-item"><span class="label">Task: </span><span class="value">K8s Homelab Cluster</span></span>
+                  <span class="log-meta-item"><span class="label">Objective: </span><span class="value">Local container orchestration</span></span>
+                </div>
+              </div>
+
+              <div class="log-entry">
+                <span class="log-timestamp">[2025-06-02 10:45:22]</span>
+                <span class="log-level success">[SUCCESS]</span>
+                <div class="log-message">
+                  Configured Nginx reverse proxy with SSL termination for multiple web services.
+                  Implemented HTTP/2 and Brotli compression.
+                </div>
+                <div class="log-meta">
+                  <span class="log-meta-item"><span class="label">Task: </span><span class="value">Web Server Hardening</span></span>
+                  <span class="log-meta-item"><span class="label">Objective: </span><span class="value">Production web infrastructure</span></span>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="prompt-line mt-2">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="cursor-blink"></span>
+            </div>
+          </section>
+
+          <!-- ==================== ~/projects ==================== -->
+          <section class="terminal-section section-hidden" id="projects" style="display:none">
+            <div class="prompt-line">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="command"> <span class="cmd-name">docker</span> <span class="flag">ps</span> <span class="flag">--format</span> <span class="arg">"table {{.Names}}\t{{.Status}}"</span></span>
+            </div>
+
+            <div class="output-block" style="margin-top:12px">
+              <div class="output-header">CONTAINER ID    IMAGE                  STATUS          NAMES</div>
+              <div class="output-text text-dim">Running project containers...</div>
+            </div>
+
+            <!-- Project 1 -->
+            <div class="project-card">
+              <div class="project-header">
+                <span class="project-name">🛡️ Simhastha AI SafetyNet</span>
+                <span class="project-status"><span class="status status-success">DEPLOYED</span></span>
+              </div>
+              <div class="project-desc">
+                An AI-powered public safety and crowd management system designed for the Simhastha Kumbh Mela.
+                Uses computer vision for crowd density estimation, anomaly detection, and real-time alerting
+                to authorities via a centralized dashboard.
+              </div>
+              <div class="output-block" style="margin: 10px 0;">
+                <div class="output-text">
+                  <span class="key">Architecture:</span>  <span class="string">Microservices (Event-Driven)</span><br>
+                  <span class="key">Backend:</span>       <span class="string">Python (FastAPI) + WebSocket streams</span><br>
+                  <span class="key">AI/ML:</span>         <span class="string">YOLOv8, OpenCV, TensorFlow Lite</span><br>
+                  <span class="key">Infra:</span>         <span class="string">AWS EC2, S3, SQS, CloudWatch</span><br>
+                  <span class="key">Database:</span>      <span class="string">PostgreSQL + Redis (cache layer)</span>
+                </div>
+              </div>
+              <div class="project-meta">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">FastAPI</span>
+                <span class="tech-tag">YOLOv8</span>
+                <span class="tech-tag">AWS</span>
+                <span class="tech-tag">PostgreSQL</span>
+                <span class="tech-tag">Docker</span>
+                <span class="tech-tag">WebSocket</span>
+              </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card">
+              <div class="project-header">
+                <span class="project-name">🏥 Cloud-Based Healthcare System</span>
+                <span class="project-status"><span class="status status-progress">IN DEVELOPMENT</span></span>
+              </div>
+              <div class="project-desc">
+                A cloud-native healthcare management platform enabling secure patient record management,
+                appointment scheduling, and telemedicine capabilities. Built with HIPAA-compliant infrastructure
+                patterns and end-to-end encryption.
+              </div>
+              <div class="output-block" style="margin: 10px 0;">
+                <div class="output-text">
+                  <span class="key">Architecture:</span>  <span class="string">Serverless + API Gateway</span><br>
+                  <span class="key">Backend:</span>       <span class="string">Python (Django REST) + Celery</span><br>
+                  <span class="key">Frontend:</span>      <span class="string">React.js + Material UI</span><br>
+                  <span class="key">Infra:</span>         <span class="string">AWS Lambda, DynamoDB, Cognito, S3</span><br>
+                  <span class="key">Security:</span>      <span class="string">AES-256 encryption, OAuth 2.0, WAF</span>
+                </div>
+              </div>
+              <div class="project-meta">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Django</span>
+                <span class="tech-tag">React</span>
+                <span class="tech-tag">AWS Lambda</span>
+                <span class="tech-tag">DynamoDB</span>
+                <span class="tech-tag">Terraform</span>
+              </div>
+            </div>
+
+            <!-- Project 3 -->
+            <div class="project-card">
+              <div class="project-header">
+                <span class="project-name">📡 Network Monitoring Dashboard</span>
+                <span class="project-status"><span class="status status-success">RUNNING</span></span>
+              </div>
+              <div class="project-desc">
+                Real-time network infrastructure monitoring tool with SNMP polling, bandwidth analysis,
+                and automated alerting. Features a dark-themed Grafana-inspired dashboard for
+                visualizing network topology and performance metrics.
+              </div>
+              <div class="output-block" style="margin: 10px 0;">
+                <div class="output-text">
+                  <span class="key">Architecture:</span>  <span class="string">Monolith + Background Workers</span><br>
+                  <span class="key">Backend:</span>       <span class="string">Python (Flask) + APScheduler</span><br>
+                  <span class="key">Monitoring:</span>    <span class="string">Prometheus + Grafana</span><br>
+                  <span class="key">Infra:</span>         <span class="string">Docker Compose, Nginx, Let's Encrypt</span><br>
+                  <span class="key">Protocols:</span>     <span class="string">SNMP v2c/v3, ICMP, NetFlow</span>
+                </div>
+              </div>
+              <div class="project-meta">
+                <span class="tech-tag">Python</span>
+                <span class="tech-tag">Flask</span>
+                <span class="tech-tag">Prometheus</span>
+                <span class="tech-tag">Grafana</span>
+                <span class="tech-tag">Docker</span>
+                <span class="tech-tag">SNMP</span>
+              </div>
+            </div>
+
+            <div class="prompt-line mt-2">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="cursor-blink"></span>
+            </div>
+          </section>
+
+          <!-- ==================== ~/infrastructure ==================== -->
+          <section class="terminal-section section-hidden" id="infrastructure" style="display:none">
+            <div class="prompt-line">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="command"> <span class="cmd-name">terraform</span> <span class="flag">show</span> <span class="arg">infrastructure.tfstate</span></span>
+            </div>
+
+            <div class="section-title mt-2">
+              <span class="icon">☁️</span> Cloud Architecture & Homelab
+            </div>
+
+            <!-- ASCII Network Topology -->
+            <div class="prompt-line mt-2">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="command"> <span class="cmd-name">cat</span> <span class="arg">network_topology.ascii</span></span>
+            </div>
+
+            <div class="ascii-diagram">
+                         <span class="label">╔══════════════════════════════════════════════════════════╗</span>
+                         <span class="label">║</span>            <span class="highlight">CLOUD & HOMELAB ARCHITECTURE</span>             <span class="label">║</span>
+                         <span class="label">╚══════════════════════════════════════════════════════════╝</span>
+
+    <span class="highlight">┌─────────────────── AWS CLOUD ───────────────────────────┐</span>
+    <span class="highlight">│</span>                                                     <span class="highlight">│</span>
+    <span class="highlight">│</span>   <span class="label">┌─────────┐</span>   <span class="label">┌──────────┐</span>   <span class="label">┌──────────┐</span>   <span class="highlight">│</span>
+    <span class="highlight">│</span>   <span class="label">│ Route53  │</span>──▶<span class="label">│ CloudFront│</span>──▶<span class="label">│   ALB    │</span>   <span class="highlight">│</span>
+    <span class="highlight">│</span>   <span class="label">│  (DNS)   │</span>   <span class="label">│  (CDN)   │</span>   <span class="label">│(Balance) │</span>   <span class="highlight">│</span>
+    <span class="highlight">│</span>   <span class="label">└─────────┘</span>   <span class="label">└──────────┘</span>   <span class="label">└────┬─────┘</span>   <span class="highlight">│</span>
+    <span class="highlight">│</span>                                          <span class="label">│</span>         <span class="highlight">│</span>
+    <span class="highlight">│</span>                    <span class="label">┌───────────────────┼──────┐</span>  <span class="highlight">│</span>
+    <span class="highlight">│</span>                    <span class="label">│     VPC 10.0.0.0/16      │</span>  <span class="highlight">│</span>
+    <span class="highlight">│</span>                    <span class="label">│  ┌────────┐  ┌────────┐  │</span>  <span class="highlight">│</span>
+    <span class="highlight">│</span>                    <span class="label">│  │ EC2-1  │  │ EC2-2  │  │</span>  <span class="highlight">│</span>
+    <span class="highlight">│</span>                    <span class="label">│  │(Docker)│  │(Docker)│  │</span>  <span class="highlight">│</span>
+    <span class="highlight">│</span>                    <span class="label">│  └───┬────┘  └───┬────┘  │</span>  <span class="highlight">│</span>
+    <span class="highlight">│</span>                    <span class="label">│      └─────┬─────┘       │</span>  <span class="highlight">│</span>
+    <span class="highlight">│</span>                    <span class="label">│       ┌────▼────┐        │</span>  <span class="highlight">│</span>
+    <span class="highlight">│</span>                    <span class="label">│       │   RDS   │        │</span>  <span class="highlight">│</span>
+    <span class="highlight">│</span>                    <span class="label">│       │(Postgres)│       │</span>  <span class="highlight">│</span>
+    <span class="highlight">│</span>                    <span class="label">│       └─────────┘        │</span>  <span class="highlight">│</span>
+    <span class="highlight">│</span>                    <span class="label">└──────────────────────────┘</span>  <span class="highlight">│</span>
+    <span class="highlight">│</span>                                                     <span class="highlight">│</span>
+    <span class="highlight">└──────────────────────────┬──────────────────────────┘</span>
+                               <span class="dim">│ WireGuard VPN Tunnel</span>
+                               <span class="dim">│</span>
+    <span class="highlight">┌──────────────────────────┴──────────────────────────┐</span>
+    <span class="highlight">│</span>                   <span class="highlight">HOMELAB</span>                           <span class="highlight">│</span>
+    <span class="highlight">│</span>                                                     <span class="highlight">│</span>
+    <span class="highlight">│</span>   <span class="label">┌───────────┐</span>    <span class="label">┌──────────┐</span>    <span class="label">┌────────┐</span> <span class="highlight">│</span>
+    <span class="highlight">│</span>   <span class="label">│   Pi 5    │</span>    <span class="label">│  Pi 5    │</span>    <span class="label">│ Router │</span> <span class="highlight">│</span>
+    <span class="highlight">│</span>   <span class="label">│  (NAS)    │</span>    <span class="label">│ (Docker) │</span>    <span class="label">│  (GW)  │</span> <span class="highlight">│</span>
+    <span class="highlight">│</span>   <span class="label">│ Samba/NFS │</span>    <span class="label">│ Portainer│</span>    <span class="label">│Tailscal│</span> <span class="highlight">│</span>
+    <span class="highlight">│</span>   <span class="label">└───────────┘</span>    <span class="label">└──────────┘</span>    <span class="label">└────────┘</span> <span class="highlight">│</span>
+    <span class="highlight">│</span>                                                     <span class="highlight">│</span>
+    <span class="highlight">└─────────────────────────────────────────────────────┘</span></div>
+
+            <!-- System Monitors -->
+            <div class="prompt-line mt-3">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="command"> <span class="cmd-name">htop</span> <span class="flag">--summary</span></span>
+            </div>
+
+            <div class="monitor-grid mt-2">
+              <div class="monitor-card">
+                <div class="monitor-label">CPU Usage</div>
+                <div class="monitor-value">23%</div>
+                <div class="monitor-bar">
+                  <div class="monitor-bar-fill" data-value="23" style="width:0%"></div>
+                </div>
+              </div>
+              <div class="monitor-card">
+                <div class="monitor-label">Memory</div>
+                <div class="monitor-value warn">67%</div>
+                <div class="monitor-bar">
+                  <div class="monitor-bar-fill warn" data-value="67" style="width:0%"></div>
+                </div>
+              </div>
+              <div class="monitor-card">
+                <div class="monitor-label">Disk I/O</div>
+                <div class="monitor-value">41%</div>
+                <div class="monitor-bar">
+                  <div class="monitor-bar-fill" data-value="41" style="width:0%"></div>
+                </div>
+              </div>
+              <div class="monitor-card">
+                <div class="monitor-label">Network</div>
+                <div class="monitor-value">12 Mbps</div>
+                <div class="monitor-bar">
+                  <div class="monitor-bar-fill" data-value="35" style="width:0%"></div>
+                </div>
+              </div>
+              <div class="monitor-card">
+                <div class="monitor-label">Docker Containers</div>
+                <div class="monitor-value">8 / 12</div>
+                <div class="monitor-bar">
+                  <div class="monitor-bar-fill warn" data-value="66" style="width:0%"></div>
+                </div>
+              </div>
+              <div class="monitor-card">
+                <div class="monitor-label">Uptime</div>
+                <div class="monitor-value">47 days</div>
+                <div class="monitor-bar">
+                  <div class="monitor-bar-fill" data-value="94" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Homelab Details -->
+            <div class="prompt-line mt-3">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="command"> <span class="cmd-name">cat</span> <span class="arg">homelab.conf</span></span>
+            </div>
+
+            <div class="output-block amber-border" style="margin-top:12px">
+              <div class="output-header">═══ Homelab Configuration ═══</div>
+              <div class="output-text">
+                <span class="key">[nas-server]</span><br>
+                <span class="key">  device</span>     = <span class="string">Raspberry Pi 5 (8GB)</span><br>
+                <span class="key">  os</span>         = <span class="string">Raspberry Pi OS Lite (64-bit)</span><br>
+                <span class="key">  storage</span>    = <span class="string">2x 1TB HDD (RAID-1 via mdadm)</span><br>
+                <span class="key">  services</span>   = <span class="string">Samba, NFS, Tailscale, rsync</span><br>
+                <span class="key">  purpose</span>    = <span class="string">Network-attached storage + backup server</span><br>
+                <br>
+                <span class="key">[docker-host]</span><br>
+                <span class="key">  device</span>     = <span class="string">Raspberry Pi 5 (8GB)</span><br>
+                <span class="key">  os</span>         = <span class="string">Ubuntu Server 24.04 LTS</span><br>
+                <span class="key">  services</span>   = <span class="string">Portainer, Nginx Proxy Manager, Pi-hole</span><br>
+                <span class="key">  containers</span> = <span class="number">8 running</span><br>
+                <span class="key">  purpose</span>    = <span class="string">Self-hosted services & dev environment</span>
+              </div>
+            </div>
+
+            <div class="prompt-line mt-2">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="cursor-blink"></span>
+            </div>
+          </section>
+
+          <!-- ==================== ~/certs ==================== -->
+          <section class="terminal-section section-hidden" id="certs" style="display:none">
+            <div class="prompt-line">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="command"> <span class="cmd-name">ls</span> <span class="flag">-la</span> <span class="arg">~/certs/</span></span>
+            </div>
+
+            <div class="output-block" style="margin-top:12px">
+              <div class="output-header">total 6 certifications</div>
+              <div class="output-text text-dim">drwxr-xr-x  sarthak  sarthak  4096  ~/certs</div>
+            </div>
+
+            <table class="ls-table mt-2">
+              <thead><tr><th>Perms</th><th>Owner</th><th>Size</th><th>Date</th><th>Name</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="perm">-rw-r--r--</td>
+                  <td class="owner">sarthak</td>
+                  <td class="size">4.2K</td>
+                  <td class="date">2025-03-15</td>
+                  <td class="name">AWS_Cloud_Practitioner.cert</td>
+                </tr>
+                <tr>
+                  <td class="perm">-rw-r--r--</td>
+                  <td class="owner">sarthak</td>
+                  <td class="size">3.8K</td>
+                  <td class="date">2025-01-20</td>
+                  <td class="name">Python_PCEP.cert</td>
+                </tr>
+                <tr>
+                  <td class="perm">-rw-r--r--</td>
+                  <td class="owner">sarthak</td>
+                  <td class="size">5.1K</td>
+                  <td class="date">2024-11-08</td>
+                  <td class="name">Linux_Essentials_LPI.cert</td>
+                </tr>
+                <tr>
+                  <td class="perm">-rw-r--r--</td>
+                  <td class="owner">sarthak</td>
+                  <td class="size">4.5K</td>
+                  <td class="date">2024-09-22</td>
+                  <td class="name">Docker_Fundamentals.cert</td>
+                </tr>
+                <tr>
+                  <td class="perm">-rw-r--r--</td>
+                  <td class="owner">sarthak</td>
+                  <td class="size">3.2K</td>
+                  <td class="date">2024-07-10</td>
+                  <td class="name">Networking_CCNA_Prep.cert</td>
+                </tr>
+                <tr>
+                  <td class="perm">-rw-r--r--</td>
+                  <td class="owner">sarthak</td>
+                  <td class="size">2.9K</td>
+                  <td class="date">2024-05-18</td>
+                  <td class="name">Google_IT_Support.cert</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <!-- JSON View -->
+            <div class="prompt-line mt-3">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="command"> <span class="cmd-name">cat</span> <span class="arg">certifications.json</span> <span class="flag">| python3 -m json.tool</span></span>
+            </div>
+
+            <div class="json-output mt-2">
+<span class="json-brace">{</span>
+  <span class="json-key">"certifications"</span>: <span class="json-brace">[</span>
+    <span class="json-brace">{</span>
+      <span class="json-key">"name"</span>: <span class="json-string">"AWS Certified Cloud Practitioner"</span>,
+      <span class="json-key">"issuer"</span>: <span class="json-string">"Amazon Web Services"</span>,
+      <span class="json-key">"date"</span>: <span class="json-string">"2025-03-15"</span>,
+      <span class="json-key">"status"</span>: <span class="json-string">"Active"</span>
+    <span class="json-brace">}</span>,
+    <span class="json-brace">{</span>
+      <span class="json-key">"name"</span>: <span class="json-string">"Python PCEP – Certified Entry-Level Programmer"</span>,
+      <span class="json-key">"issuer"</span>: <span class="json-string">"Python Institute"</span>,
+      <span class="json-key">"date"</span>: <span class="json-string">"2025-01-20"</span>,
+      <span class="json-key">"status"</span>: <span class="json-string">"Active"</span>
+    <span class="json-brace">}</span>,
+    <span class="json-brace">{</span>
+      <span class="json-key">"name"</span>: <span class="json-string">"Linux Essentials"</span>,
+      <span class="json-key">"issuer"</span>: <span class="json-string">"Linux Professional Institute"</span>,
+      <span class="json-key">"date"</span>: <span class="json-string">"2024-11-08"</span>,
+      <span class="json-key">"status"</span>: <span class="json-string">"Active"</span>
+    <span class="json-brace">}</span>,
+    <span class="json-brace">{</span>
+      <span class="json-key">"name"</span>: <span class="json-string">"Docker Fundamentals"</span>,
+      <span class="json-key">"issuer"</span>: <span class="json-string">"Docker Inc."</span>,
+      <span class="json-key">"date"</span>: <span class="json-string">"2024-09-22"</span>,
+      <span class="json-key">"status"</span>: <span class="json-string">"Active"</span>
+    <span class="json-brace">}</span>,
+    <span class="json-brace">{</span>
+      <span class="json-key">"name"</span>: <span class="json-string">"Networking (CCNA Preparation)"</span>,
+      <span class="json-key">"issuer"</span>: <span class="json-string">"Cisco Networking Academy"</span>,
+      <span class="json-key">"date"</span>: <span class="json-string">"2024-07-10"</span>,
+      <span class="json-key">"status"</span>: <span class="json-string">"Active"</span>
+    <span class="json-brace">}</span>,
+    <span class="json-brace">{</span>
+      <span class="json-key">"name"</span>: <span class="json-string">"Google IT Support Professional Certificate"</span>,
+      <span class="json-key">"issuer"</span>: <span class="json-string">"Google / Coursera"</span>,
+      <span class="json-key">"date"</span>: <span class="json-string">"2024-05-18"</span>,
+      <span class="json-key">"status"</span>: <span class="json-string">"Active"</span>
+    <span class="json-brace">}</span>
+  <span class="json-brace">]</span>,
+  <span class="json-key">"total"</span>: <span class="json-number">6</span>,
+  <span class="json-key">"last_updated"</span>: <span class="json-string">"2025-07-01"</span>
+<span class="json-brace">}</span>
+            </div>
+
+            <div class="prompt-line mt-2">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="cursor-blink"></span>
+            </div>
+          </section>
+
+          <!-- ==================== ~/usr/share/study ==================== -->
+          <section class="terminal-section section-hidden" id="study" style="display:none">
+            <div class="prompt-line">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="command"> <span class="cmd-name">ftp</span> <span class="arg">ftp://sarthak.dev/study-materials</span></span>
+            </div>
+
+            <div class="output-block" style="margin-top:12px">
+              <div class="output-header">Connected to ftp://sarthak.dev</div>
+              <div class="output-text text-dim">230 Login successful. Anonymous access granted.</div>
+              <div class="output-text text-dim">Remote system type is UNIX.</div>
+              <div class="output-text text-dim mt-1">ftp> ls -R</div>
+            </div>
+
+            <div class="ftp-listing mt-2">
+
+              <!-- Networking -->
+              <div class="ftp-category">
+                <div class="ftp-category-header">📂 networking/</div>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">📄</span>
+                  <span class="ftp-name">TCP_IP_Complete_Guide.pdf</span>
+                  <span class="ftp-size">2.4 MB</span>
+                  <span class="ftp-date">2025-06-15</span>
+                </a>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">📄</span>
+                  <span class="ftp-name">Subnetting_Cheatsheet.pdf</span>
+                  <span class="ftp-size">845 KB</span>
+                  <span class="ftp-date">2025-05-22</span>
+                </a>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">📄</span>
+                  <span class="ftp-name">DNS_Deep_Dive_Notes.md</span>
+                  <span class="ftp-size">128 KB</span>
+                  <span class="ftp-date">2025-04-10</span>
+                </a>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">🔗</span>
+                  <span class="ftp-name">Cisco_Packet_Tracer_Labs/ (external link)</span>
+                  <span class="ftp-size">—</span>
+                  <span class="ftp-date">2025-03-18</span>
+                </a>
+              </div>
+
+              <!-- Linux -->
+              <div class="ftp-category">
+                <div class="ftp-category-header">📂 linux/</div>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">📄</span>
+                  <span class="ftp-name">Linux_Command_Reference.pdf</span>
+                  <span class="ftp-size">1.8 MB</span>
+                  <span class="ftp-date">2025-06-01</span>
+                </a>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">📄</span>
+                  <span class="ftp-name">Bash_Scripting_101.md</span>
+                  <span class="ftp-size">256 KB</span>
+                  <span class="ftp-date">2025-05-15</span>
+                </a>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">📄</span>
+                  <span class="ftp-name">Systemd_Services_Guide.pdf</span>
+                  <span class="ftp-size">920 KB</span>
+                  <span class="ftp-date">2025-04-28</span>
+                </a>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">📜</span>
+                  <span class="ftp-name">Setup_Ubuntu_Server.sh</span>
+                  <span class="ftp-size">4.2 KB</span>
+                  <span class="ftp-date">2025-03-30</span>
+                </a>
+              </div>
+
+              <!-- Python -->
+              <div class="ftp-category">
+                <div class="ftp-category-header">📂 python/</div>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">📄</span>
+                  <span class="ftp-name">Python_Backend_Roadmap.pdf</span>
+                  <span class="ftp-size">1.2 MB</span>
+                  <span class="ftp-date">2025-06-20</span>
+                </a>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">📄</span>
+                  <span class="ftp-name">FastAPI_Best_Practices.md</span>
+                  <span class="ftp-size">180 KB</span>
+                  <span class="ftp-date">2025-05-08</span>
+                </a>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">📜</span>
+                  <span class="ftp-name">Automation_Scripts_Collection.zip</span>
+                  <span class="ftp-size">3.6 MB</span>
+                  <span class="ftp-date">2025-04-15</span>
+                </a>
+              </div>
+
+              <!-- Cloud -->
+              <div class="ftp-category">
+                <div class="ftp-category-header">📂 cloud/</div>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">📄</span>
+                  <span class="ftp-name">AWS_Services_Overview.pdf</span>
+                  <span class="ftp-size">3.1 MB</span>
+                  <span class="ftp-date">2025-06-25</span>
+                </a>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">📄</span>
+                  <span class="ftp-name">Terraform_Getting_Started.md</span>
+                  <span class="ftp-size">95 KB</span>
+                  <span class="ftp-date">2025-05-30</span>
+                </a>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">📄</span>
+                  <span class="ftp-name">Docker_to_Kubernetes.pdf</span>
+                  <span class="ftp-size">2.8 MB</span>
+                  <span class="ftp-date">2025-04-20</span>
+                </a>
+                <a class="ftp-item" href="#" title="Study resource">
+                  <span class="ftp-icon">🔗</span>
+                  <span class="ftp-name">Free_Cloud_Labs/ (AWS Free Tier guide)</span>
+                  <span class="ftp-size">—</span>
+                  <span class="ftp-date">2025-03-05</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="prompt-line mt-2">
+              <span class="prompt">
+                <span class="user">sarthak</span><span class="separator">@</span><span class="path">ubuntu-server</span><span class="dollar">:~$</span>
+              </span>
+              <span class="cursor-blink"></span>
+            </div>
+          </section>
+
+        </div><!-- /content-scroll -->
+
+        <!-- Interactive Command Prompt -->
+        <div class="interactive-prompt">
+          <span class="prompt">
+            <span class="user">visitor</span><span class="separator">@</span><span class="path">portfolio</span><span class="dollar">:~$</span>
+          </span>
+          <input type="text" class="command-input" placeholder="Type a command... (try 'help' or 'cd projects')" autocomplete="off" spellcheck="false">
+        </div>
+        <div class="command-output" style="max-height: 100px; overflow-y: auto; padding: 0 18px; font-size: 0.8rem;"></div>
+
+      </main>
+
+    </div><!-- /main-body -->
+
+    <!-- Status Bar -->
+    <div class="status-bar">
+      <div class="status-bar-left">
+        <span class="status-indicator">
+          <span class="status-dot"></span>
+          <span>SSH Connected</span>
+        </span>
+        <span class="text-dim">│</span>
+        <span>sarthak@ubuntu-server</span>
+      </div>
+      <div class="status-bar-right">
+        <span>UTF-8</span>
+        <span class="text-dim">│</span>
+        <span>Bash</span>
+        <span class="text-dim">│</span>
+        <span id="clock">--:--:--</span>
+      </div>
+    </div>
+
+  </div><!-- /app-container -->
+
+  <script src="script.js"></script>
+  <script>
+    // Live clock in status bar
+    function updateClock() {
+      const now = new Date();
+      const h = String(now.getHours()).padStart(2, '0');
+      const m = String(now.getMinutes()).padStart(2, '0');
+      const s = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${h}:${m}:${s}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>
